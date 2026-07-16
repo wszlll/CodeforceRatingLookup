@@ -5,7 +5,12 @@ import matplotlib.pyplot as plt
 def fetchRating():
     handle = input("What is your handle?")
     url = f"https://codeforces.com/api/user.rating?handle={handle}"
-    rating_json = requests.get(url).json()
+    try:
+        rating_json = requests.get(url,timeout=10).json()
+    except requests.RequestException as e:
+        print(f"Error Info: {e}")
+        exit()
+
     if (rating_json['status']=='OK'):
 
         dates = []
